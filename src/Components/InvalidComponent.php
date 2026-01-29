@@ -2,11 +2,12 @@
 
 namespace Titantwentyone\FilamentContentComponents\Components;
 
-use Filament\Forms\Components\Grid;
+//use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Grid;
 use Illuminate\Support\Str;
 use Titantwentyone\FilamentContentComponents\Contracts\ContentComponent;
 

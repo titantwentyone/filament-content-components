@@ -9,10 +9,13 @@ use Filament\FilamentServiceProvider;
 use Filament\Forms\FormsServiceProvider;
 use Filament\Infolists\InfolistsServiceProvider;
 use Filament\Notifications\NotificationsServiceProvider;
+use Filament\Schemas\SchemasServiceProvider;
 use Filament\Support\SupportServiceProvider;
 use Filament\Tables\TablesServiceProvider;
 use Filament\Widgets\WidgetsServiceProvider;
+use Illuminate\Foundation\Support\Providers\RouteServiceProvider;
 use Livewire\LivewireServiceProvider;
+use Orchestra\Workbench\WorkbenchServiceProvider;
 use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 use Tests\Fixtures\Components\LivewireComponents\WithComplexLivewireComponent;
 use Tests\Fixtures\Components\StringComponents\StringContentComponent;
@@ -40,20 +43,21 @@ class TestCase extends \Orchestra\Testbench\TestCase
             BladeCaptureDirectiveServiceProvider::class,
             BladeHeroiconsServiceProvider::class,
             BladeIconsServiceProvider::class,
+            FilamentContentComponentsServiceProvider::class,
             FilamentServiceProvider::class,
             FormsServiceProvider::class,
             InfolistsServiceProvider::class,
-            LivewireServiceProvider::class,
             NotificationsServiceProvider::class,
             //SpatieLaravelSettingsPluginServiceProvider::class,
             //SpatieLaravelTranslatablePluginServiceProvider::class,
+            SchemasServiceProvider::class,
             SupportServiceProvider::class,
-            TablesServiceProvider::class,
-            WidgetsServiceProvider::class,
-
-            TestingServiceProvider::class,
             ResourceServiceProvider::class,
-            FilamentContentComponentsServiceProvider::class
+            TablesServiceProvider::class,
+            TestingServiceProvider::class,
+            WidgetsServiceProvider::class,
+            WorkbenchServiceProvider::class,
+            LivewireServiceProvider::class,
         ]);
     }
 

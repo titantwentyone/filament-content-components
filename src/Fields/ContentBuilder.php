@@ -4,10 +4,7 @@ namespace Titantwentyone\FilamentContentComponents\Fields;
 
 use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\Builder\Block;
-use Filament\Forms\Components\Component;
 use Filament\Forms\Components\Placeholder;
-use Filament\Forms\Components\Tabs;
-use Filament\Forms\Components\Tabs\Tab;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\ViewField;
 use Illuminate\Support\Facades\File;
@@ -97,7 +94,7 @@ class ContentBuilder extends Builder
         return "Add Component";
     }
 
-    public function components(array $components = []) : static
+    public function components(\Closure|array $components = []) : static
     {
         if(!count($components)) {
 

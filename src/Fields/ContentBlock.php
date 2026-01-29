@@ -10,11 +10,11 @@ class ContentBlock extends \Filament\Forms\Components\Builder\Block
 {
     private $validity;
 
-    use Concerns\HasName {
-        getName as getName;
-    }
+//    use Concerns\HasName {
+//        getName as getName;
+//    }
 
-    public static function make(string $name): static
+    public static function make(?string $name = null): static
     {
         $static = app(static::class, ['name' => $name]);
         $static->configure();

@@ -3,8 +3,8 @@
 namespace Tests\Fixtures\Filament\Resources;
 
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
 use Tests\Fixtures\Components\LivewireComponents\WithComplexLivewireComponent;
 use Tests\Fixtures\Filament\Resources\PageResource\Pages\CreatePage;
 use Tests\Fixtures\Filament\Resources\PageResource\Pages\EditPage;
@@ -16,7 +16,7 @@ class PageResource extends Resource
 {
     protected static ?string $model = Page::class;
 
-    public static function form(Form $form) : Form
+    public static function form(Schema $form) : Schema
     {
         return $form->schema([
             TextInput::make('title'),

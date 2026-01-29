@@ -6,13 +6,14 @@ use Tests\Fixtures\Components\StringComponents\StringContentComponent;
 it('will allow components when defined on component', function () {
 
     $page = new class extends \Filament\Pages\Page {};
-    $container = new \Filament\Forms\ComponentContainer(new $page());
+    //$container = new \Filament\Forms\ComponentContainer(new $page());
+    $schema = new \Filament\Schemas\Schema(new $page);
 
     $builder = \Titantwentyone\FilamentContentComponents\Fields\ContentBuilder::make('builder')
         ->components([
             \Tests\Fixtures\Components\LivewireComponents\WithSimpleLivewireComponent::class
         ])
-        ->container($container);
+        ->container($schema);
 
     $this->assertEquals(2, count($builder->getChildComponents()));
 })
@@ -44,7 +45,7 @@ it('will display an error in the back end when the component does not exist', fu
         'record' => $baseline_page->id
     ])
         ->assertFormFieldExists('content', function(\Titantwentyone\FilamentContentComponents\Fields\ContentBuilder $builder) {
-            /** @var $container \Filament\Forms\ComponentContainer */
+            /** @var $container \Filament\Schemas\Schema */
             $container = collect($builder->getChildComponentContainers())->first();
             //dump($container->getParentComponent()->getName());
             return collect($builder->getChildComponentContainers())->count() == 1
@@ -82,7 +83,7 @@ it('will display an error in the back end when the component does not exist', fu
         'record' => $page->id
     ])
     ->assertFormFieldExists('content', function(\Titantwentyone\FilamentContentComponents\Fields\ContentBuilder $builder) {
-        /** @var $container \Filament\Forms\ComponentContainer */
+        /** @var $container \Filament\Schemas\Schema */
         $container = collect($builder->getChildComponentContainers())->first();
         return collect($builder->getChildComponentContainers())->count() == 1
             && $container->getParentComponent()->getName() == 'Titantwentyone\\FilamentContentComponents\\Components\\InvalidComponent'

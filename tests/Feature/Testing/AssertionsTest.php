@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Testing;
 
+use Illuminate\Foundation\Testing\Concerns\InteractsWithViews;
 use Livewire\Livewire;
 use Orchestra\Testbench\Attributes\DefineEnvironment;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\Concerns\HasInlineResourceFixture;
 use Tests\Fixtures\Models\User;
 use Titantwentyone\FilamentContentComponents\Fields\ContentBuilder;
 use function Pest\Livewire\livewire;
@@ -13,31 +13,20 @@ use Tests\Fixtures\Filament\Resources\PageResource\Pages\CreatePage;
 
 class AssertionsTest extends \Tests\TestCase
 {
-    use HasInlineResourceFixture;
+    #[Test]
+    public function it_will_assert_that_a_content_builder_field_exists2()
+    {
+        Livewire::test(CreatePage::class)
+            ->assertContentBuilderFieldExists('content');
+    }
 
     #[Test]
-    public function it_will_assert_that_a_content_builder_field_exists()
+    public function it_will_assert_that_a_content_builder_field_does_not_exist()
     {
-        $this->resourceClassForm([
-            ContentBuilder::make('content')
-        ]);
-
-        Livewire::test($this->getCreateClass())
-            ->assertContentBuilderFieldExists('content');
-
         $this->expectException('PHPUnit\Framework\ExpectationFailedException');
-        $this->expectExceptionMessage("Failed asserting that a field with the name [content] exists on the form with the name [form] on the [".$this->getCreateClass()."] component.");
+        $this->expectExceptionMessage("Failed asserting that a field with the name [content] exists on the form with the name [form] on the [Tests\Fixtures\Filament\Resources\PageResourceWithoutContentBuilder\Pages\CreatePage] component.");
 
-        $this->resourceClassForm([]);
-
-        Livewire::test($this->getCreateClass())
-            ->assertContentBuilderFieldExists('content');
-
-        $this->resourceClassForm(fn() => [
-            ContentBuilder::make('content')
-        ]);
-
-        Livewire::test($this->getCreateClass())
+        Livewire::test(\Tests\Fixtures\Filament\Resources\PageResourceWithoutContentBuilder\Pages\CreatePage::class)
             ->assertContentBuilderFieldExists('content');
     }
 }
